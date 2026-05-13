@@ -1,0 +1,89 @@
+"""LangGraph agent — ReAct loop with tool calling for the banking assistant."""
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import SystemMessage
+from langgraph.graph import StateGraph, START, END
+from langgraph.prebuilt import ToolNode
+
+from config import settings
+from agents.state import AgentState
+from agents.tools import ALL_TOOLS
+from agents.prompts import SYSTEM_PROMPT
+
+
+def _build_model():
+    """Construct the Gemini model with tools bound."""
+    llm = ChatGoogleGenerativeAI(
+        model=settings.GEMINI_MODEL,
+        google_api_key=settings.GOOGLE_API_KEY,
+        temperature=0.3,
+        max_output_tokens=2048,
+    )
+    return llm.bind_tools(ALL_TOOLS)
+
+
+# ---------------------------------------------------------------------------
+# Graph nodes
+# ---------------------------------------------------------------------------
+
+_model_with_tools = None
+
+
+def _get_model():
+    """Lazy-init the model (avoids import-time API calls)."""
+    global _model_with_tools
+    if _model_with_tools is None:
+        _model_with_tools = _build_model()
+    return _model_with_tools
+
+
+async def agent_node(state: AgentState) -> dict:
+    """
+    Core agent node — sends the conversation to Gemini and gets back
+    either a text response or one or more tool calls.
+    """
+    model = _get_model()
+    messages = state["messages"]
+
+    # Prepend system prompt if not already present
+    if not messages or not isinstance(messages[0], SystemMessage):
+        messages = [SystemMessage(content=SYSTEM_PROMPT)] + list(messages)
+
+    response = await model.ainvoke(messages)
+    return {"messages": [response]}
+
+
+# ---------------------------------------------------------------------------
+# Conditional edge — decide whether to call tools or finish
+# ---------------------------------------------------------------------------
+
+def should_continue(state: AgentState) -> str:
+    """Route to 'tools' if the last message has tool calls, else END."""
+    last_message = state["messages"][-1]
+    if hasattr(last_message, "tool_calls") and last_message.tool_calls:
+        return "tools"
+    return END
+
+
+# ---------------------------------------------------------------------------
+# Build the graph
+# ---------------------------------------------------------------------------
+
+def build_agent_graph():
+    """
+    Construct and compile the LangGraph agent.
+
+    Graph topology (ReAct pattern):
+        START → agent → (tool_calls?) → tools → agent → … → END
+    """
+    tool_node = ToolNode(ALL_TOOLS)
+
+    graph = StateGraph(AgentState)
+    graph.add_node("agent", agent_node)
+    graph.add_node("tools", tool_node)
+
+    graph.add_edge(START, "agent")
+    graph.add_conditional_edges("agent", should_continue, {"tools": "tools", END: END})
+    graph.add_edge("tools", "agent")
+
+    return graph.compile()

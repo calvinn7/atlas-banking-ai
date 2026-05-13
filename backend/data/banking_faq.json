@@ -1,0 +1,110 @@
+[
+  {
+    "id": "faq-001",
+    "question": "How do I open a savings account?",
+    "answer": "You can open a savings account online through our app or visit any branch. Requirements: valid government-issued ID (NRIC, passport, or national ID), proof of address dated within 3 months, and a minimum initial deposit. Singapore: SGD 500, Malaysia: MYR 250, Indonesia: IDR 1,000,000, Thailand: THB 5,000.",
+    "category": "accounts"
+  },
+  {
+    "id": "faq-002",
+    "question": "What are the current fixed deposit rates?",
+    "answer": "Our current fixed deposit promotional rates: 12-month SGD: 3.20% p.a., 12-month MYR: 3.60% p.a., 12-month IDR: 5.50% p.a., 12-month THB: 2.10% p.a. Minimum placement: SGD 10,000 / MYR 5,000 / IDR 50,000,000 / THB 100,000. Rates are subject to change. Early withdrawal penalty of 1.5% applies.",
+    "category": "deposits"
+  },
+  {
+    "id": "faq-003",
+    "question": "How do I apply for a personal loan?",
+    "answer": "Personal loan eligibility: minimum monthly income of SGD 3,000 / MYR 3,000 / IDR 10,000,000 / THB 30,000. Age 21-65 years. Required documents: IC/passport, latest 3 months payslips, latest income tax return. Loan amounts from SGD 5,000 to SGD 200,000 (or equivalent). Tenure: 1-7 years. Interest rates from 3.88% p.a. Apply online or at any branch.",
+    "category": "loans"
+  },
+  {
+    "id": "faq-004",
+    "question": "What is PayNow and how do I register?",
+    "answer": "PayNow is Singapore's national instant fund transfer service linked to your NRIC/FIN or mobile number. To register: 1) Log in to our mobile app, 2) Go to PayNow settings, 3) Link your NRIC or mobile number to your account. Transfers are instant, free, and available 24/7. Daily limit: SGD 200,000.",
+    "category": "digital_banking"
+  },
+  {
+    "id": "faq-005",
+    "question": "What is DuitNow and how does it work?",
+    "answer": "DuitNow is Malaysia's national instant transfer platform. You can link your IC number, mobile number, or business registration number to receive funds instantly. Supports QR payments at merchants. Daily transfer limit: MYR 30,000 for individual accounts. Available 24/7 with zero fees for personal transfers.",
+    "category": "digital_banking"
+  },
+  {
+    "id": "faq-006",
+    "question": "How do I report a lost or stolen card?",
+    "answer": "Report immediately through: 1) Our mobile app - Card Management > Block Card, 2) 24/7 hotline - SG: 1800-XXX-XXXX, MY: 1-300-XX-XXXX, ID: 021-XXXXXXX, TH: 02-XXX-XXXX. A temporary block can be applied instantly through the app. Replacement card will be issued within 5-7 business days. Any unauthorized transactions reported within 24 hours are fully protected.",
+    "category": "cards"
+  },
+  {
+    "id": "faq-007",
+    "question": "What are the fees for international wire transfers?",
+    "answer": "International wire transfer fees: SWIFT transfer: SGD 20 / MYR 30 / IDR 250,000 / THB 500 per transaction. Processing time: 1-3 business days. Exchange rates are based on prevailing market rates with a spread of 0.25-0.75%. For transfers above SGD 50,000 equivalent, preferred rates may apply. SWIFT code is required for the receiving bank.",
+    "category": "transfers"
+  },
+  {
+    "id": "faq-008",
+    "question": "How do I dispute a transaction?",
+    "answer": "To dispute a transaction: 1) Log in to the app and select the transaction, 2) Tap 'Dispute Transaction', 3) Select the reason (unauthorized, wrong amount, goods not received, etc.), 4) Provide supporting documents if available. We will investigate within 14 business days. A provisional credit may be applied within 5 days for eligible disputes. For fraud-related disputes, please also file a police report.",
+    "category": "disputes"
+  },
+  {
+    "id": "faq-009",
+    "question": "What credit cards do you offer?",
+    "answer": "Our credit card tiers: 1) Atlas Classic - No annual fee, 1% cashback on all spending, 2) Atlas Gold - SGD 196/year, 2% cashback on dining and travel, airport lounge access, 3) Atlas Platinum - SGD 488/year, 3% cashback on all categories, priority banking, concierge service, travel insurance. Minimum income: Classic SGD 30,000/year, Gold SGD 60,000/year, Platinum SGD 120,000/year.",
+    "category": "cards"
+  },
+  {
+    "id": "faq-010",
+    "question": "What is the PromptPay system in Thailand?",
+    "answer": "PromptPay is Thailand's instant payment system. Link your Thai national ID or mobile number to your bank account for instant free transfers. QR code payments supported at all PromptPay merchants. Daily transfer limit: THB 2,000,000. Supports both personal and business transfers. Register through our mobile app under 'PromptPay Settings'.",
+    "category": "digital_banking"
+  },
+  {
+    "id": "faq-011",
+    "question": "How does the fraud monitoring system work?",
+    "answer": "Our AI-powered fraud monitoring system works 24/7: 1) Real-time transaction screening against behavioral patterns, 2) Velocity checks - unusual frequency of transactions triggers alerts, 3) Geolocation analysis - transactions from unusual locations are flagged, 4) Amount anomaly detection - transactions significantly above your average are reviewed. If suspicious activity is detected, we may temporarily block the transaction and contact you for verification.",
+    "category": "security"
+  },
+  {
+    "id": "faq-012",
+    "question": "What is GoPay and how do I use it?",
+    "answer": "GoPay is Indonesia's leading e-wallet integrated with the Gojek super-app. Top up your GoPay from your Atlas account instantly. Use it for ride-hailing, food delivery, bill payments, and merchant QR payments. Top-up limit: IDR 2,000,000 per day. Link your Atlas account through the GoPay app settings for auto-debit.",
+    "category": "digital_banking"
+  },
+  {
+    "id": "faq-013",
+    "question": "What are the mortgage or home loan options?",
+    "answer": "Home loan packages: Fixed rate (2 years): 3.50% p.a. (SGD), 4.20% p.a. (MYR). Floating rate: SOR/SORA + 0.75% (SGD), BR + 1.5% (MYR). Maximum LTV: 75% for first property, 45% for second. Tenure: up to 35 years or age 65, whichever is earlier. Required: property valuation, income documents, existing loan statements. Processing fee: 0.5% of loan amount.",
+    "category": "loans"
+  },
+  {
+    "id": "faq-014",
+    "question": "How do I set up a standing instruction or recurring transfer?",
+    "answer": "Set up recurring transfers through the mobile app: 1) Go to Transfers > Recurring, 2) Select source and destination accounts, 3) Set amount, frequency (daily, weekly, monthly), and start date, 4) Confirm with your authentication method. Supports domestic and intra-bank transfers. International recurring transfers must be set up at a branch. Changes or cancellations can be made up to 1 business day before the next execution date.",
+    "category": "transfers"
+  },
+  {
+    "id": "faq-015",
+    "question": "What investment products are available?",
+    "answer": "Investment options through Atlas Banking: 1) Unit trusts / mutual funds - from SGD 1,000, 2) Structured deposits - capital protected, from SGD 10,000, 3) Government bonds (SGS, MGS, SBN) - from SGD 1,000, 4) Equities trading via Atlas Securities - SGX, Bursa, IDX, SET markets. All investments are subject to market risk. Speak to our wealth advisor for personalized recommendations. Not FDIC/SDIC insured.",
+    "category": "investments"
+  },
+  {
+    "id": "faq-016",
+    "question": "How do I update my personal information?",
+    "answer": "Update personal details: Address change - through app or branch with proof of new address. Phone number - branch visit required with valid ID (security measure). Email - through app with OTP verification. Name change - branch visit with legal documentation (deed poll, marriage certificate). NRIC/passport update - branch visit with old and new documents. Changes typically take 1-3 business days to reflect across all systems.",
+    "category": "accounts"
+  },
+  {
+    "id": "faq-017",
+    "question": "What are the daily transaction limits?",
+    "answer": "Default daily transaction limits: PayNow/DuitNow/PromptPay: SGD 200,000 / MYR 30,000 / THB 2,000,000. Interbank transfer: SGD 200,000 / MYR 30,000 / IDR 500,000,000 / THB 2,000,000. International SWIFT: SGD 100,000 / MYR 100,000 / IDR 1,000,000,000 / THB 5,000,000. ATM withdrawal: SGD 2,000 / MYR 5,000 / IDR 15,000,000 / THB 30,000. Limits can be temporarily increased through the app.",
+    "category": "accounts"
+  },
+  {
+    "id": "faq-018",
+    "question": "How does the Touch 'n Go eWallet work with my account?",
+    "answer": "Touch 'n Go eWallet is Malaysia's leading e-wallet. Link your Atlas MYR account for instant top-ups. Features: toll payments, public transport, merchant QR payments, online purchases. Auto-reload: set a minimum balance and auto-top-up amount. Top-up limit: MYR 3,000 per day. Link through Touch 'n Go app > My Cards > Add Bank Account.",
+    "category": "digital_banking"
+  }
+]
