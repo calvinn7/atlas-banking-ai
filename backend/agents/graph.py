@@ -43,11 +43,17 @@ async def agent_node(state: AgentState) -> dict:
     either a text response or one or more tool calls.
     """
     model = _get_model()
-    messages = state["messages"]
 
-    # Prepend system prompt if not already present
-    if not messages or not isinstance(messages[0], SystemMessage):
-        messages = [SystemMessage(content=SYSTEM_PROMPT)] + list(messages)
+    # Dynamically inject the selected account into the system prompt
+    sys_prompt = SYSTEM_PROMPT
+    if state.get("account_id"):
+        sys_prompt += f"\n\nCURRENTLY SELECTED ACCOUNT: {state['account_id']} (Use this ID for tools automatically)."
+    else:
+        sys_prompt += "\n\nCURRENTLY SELECTED ACCOUNT: None. The user has not selected an account."
+
+    # Remove any old SystemMessages and prepend the fresh one
+    filtered_messages = [m for m in state["messages"] if not isinstance(m, SystemMessage)]
+    messages = [SystemMessage(content=sys_prompt)] + filtered_messages
 
     response = await model.ainvoke(messages)
     return {"messages": [response]}
