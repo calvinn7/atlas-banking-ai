@@ -49,8 +49,8 @@ export async function streamChat(
 
     buffer += decoder.decode(value, { stream: true });
 
-    // SSE frames are separated by double newlines
-    const parts = buffer.split("\n\n");
+    // SSE frames are separated by double newlines (could be \r\n\r\n or \n\n)
+    const parts = buffer.split(/\r?\n\r?\n/);
     buffer = parts.pop() || "";
 
     for (const part of parts) {
