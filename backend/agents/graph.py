@@ -1,5 +1,8 @@
 """LangGraph agent — ReAct loop with tool calling for the banking assistant."""
 
+import logging
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import SystemMessage
 from langgraph.graph import StateGraph, START, END
@@ -9,6 +12,8 @@ from config import settings
 from agents.state import AgentState
 from agents.tools import ALL_TOOLS
 from agents.prompts import SYSTEM_PROMPT
+
+logger = logging.getLogger(__name__)
 
 
 def _build_model():
@@ -55,7 +60,21 @@ async def agent_node(state: AgentState) -> dict:
     filtered_messages = [m for m in state["messages"] if not isinstance(m, SystemMessage)]
     messages = [SystemMessage(content=sys_prompt)] + filtered_messages
 
-    response = await model.ainvoke(messages)
+    # Retry with exponential backoff for transient API failures
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=10),
+        reraise=True,
+    )
+    async def _invoke_with_retry():
+        return await model.ainvoke(messages)
+
+    try:
+        response = await _invoke_with_retry()
+    except Exception as e:
+        logger.error(f"Gemini API call failed after retries: {e}")
+        raise
+
     return {"messages": [response]}
 
 

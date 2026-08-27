@@ -30,3 +30,13 @@ class Settings:
 
 
 settings = Settings()
+
+# Validate critical settings
+if not settings.GOOGLE_API_KEY:
+    import warnings
+    warnings.warn(
+        "GOOGLE_API_KEY is not set! The application will fail to make LLM calls. "
+        "Set it in .env or as an environment variable.",
+        RuntimeWarning,
+        stacklevel=2,
+    )

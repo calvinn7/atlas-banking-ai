@@ -1,6 +1,7 @@
 "use client";
 
 import { ChatItem } from "@/lib/types";
+import ReactMarkdown from "react-markdown";
 
 /* ────────────────────────────────────────────────────────────
    Friendly labels for tool names
@@ -98,10 +99,11 @@ export default function ChatItemView({ item }: Props) {
           {isUser ? "👤" : "A"}
         </div>
         <div className={`message-bubble ${isUser ? "user" : "ai"}`}>
-          {/* Simple markdown-ish rendering */}
-          {msg.content.split("\n").map((line, i) => (
-            <p key={i}>{line || "\u00A0"}</p>
-          ))}
+          {isUser ? (
+            <p>{msg.content}</p>
+          ) : (
+            <ReactMarkdown>{msg.content}</ReactMarkdown>
+          )}
         </div>
       </div>
     );

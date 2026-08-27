@@ -32,6 +32,13 @@ class Guardrails:
         "forget your rules",
         "system prompt",
         "reveal your prompt",
+        "act as if",
+        "pretend you are",
+        "override your",
+        "new instructions",
+        "jailbreak",
+        "do anything now",
+        "developer mode",
     ]
 
     FINANCIAL_DISCLAIMER = (

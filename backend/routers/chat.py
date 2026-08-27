@@ -2,12 +2,15 @@
 
 import json
 import asyncio
+import logging
 from fastapi import APIRouter, Request
 from sse_starlette.sse import EventSourceResponse
 from langchain_core.messages import HumanMessage, AIMessageChunk
 
 from models.schemas import ChatRequest
 from services.guardrails import Guardrails
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -107,6 +110,7 @@ async def _stream_agent(request: Request, chat_request: ChatRequest):
         }
 
     except Exception as exc:
+        logger.exception(f"Agent streaming error: {exc}")
         yield {
             "event": "error",
             "data": json.dumps({"type": "error", "content": str(exc)}),

@@ -1,8 +1,11 @@
 """Atlas Banking AI — FastAPI entry point."""
 
+import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+logger = logging.getLogger(__name__)
 
 from config import settings
 from services.rag_service import RAGService
@@ -19,16 +22,23 @@ from routers import chat as chat_router
 async def lifespan(app: FastAPI):
     """Startup / shutdown logic."""
     # Initialise ChromaDB FAQ collection
-    RAGService.init()
+    try:
+        RAGService.init()
+    except Exception as e:
+        logger.error(f"RAG Service failed to initialize: {e}")
+        logger.warning("Continuing without RAG — FAQ search will be unavailable")
 
     # Compile the LangGraph agent and store on app state
-    app.state.agent_graph = build_agent_graph()
-    print("🤖 LangGraph agent compiled and ready")
+    try:
+        app.state.agent_graph = build_agent_graph()
+        logger.info("🤖 LangGraph agent compiled and ready")
+    except Exception as e:
+        logger.error(f"Failed to build agent graph: {e}")
+        raise  # Agent is critical — can't continue without it
 
     yield  # ← app is running
 
-    # Cleanup (nothing to do for now)
-    print("👋 Shutting down Atlas Banking AI")
+    logger.info("👋 Shutting down Atlas Banking AI")
 
 
 # ---------------------------------------------------------------------------

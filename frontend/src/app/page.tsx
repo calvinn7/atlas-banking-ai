@@ -24,15 +24,26 @@ export default function Home() {
   const [chatItems, setChatItems] = useState<ChatItem[]>([]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
+  const [accountsLoading, setAccountsLoading] = useState(true);
+  const [accountsError, setAccountsError] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   /* ── Load accounts on mount ──────────────────────────────── */
   useEffect(() => {
+    setAccountsLoading(true);
+    setAccountsError(false);
     fetchAccounts()
-      .then(setAccounts)
-      .catch(() => console.error("Failed to load accounts"));
+      .then((data) => {
+        setAccounts(data);
+        setAccountsLoading(false);
+      })
+      .catch(() => {
+        setAccountsError(true);
+        setAccountsLoading(false);
+      });
   }, []);
 
   /* ── Auto-scroll to bottom ───────────────────────────────── */
@@ -244,16 +255,35 @@ export default function Home() {
   /* ── Render ──────────────────────────────────────────────── */
   return (
     <div className="app-layout">
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
       <Sidebar
         accounts={accounts}
         selectedAccount={selectedAccount}
-        onSelectAccount={setSelectedAccount}
-        onNewChat={handleNewChat}
+        onSelectAccount={(id) => { setSelectedAccount(id); setSidebarOpen(false); }}
+        onNewChat={() => { handleNewChat(); setSidebarOpen(false); }}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        isLoading={accountsLoading}
+        hasError={accountsError}
       />
 
       <main className="main-area">
         {/* Header */}
         <header className="chat-header">
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M3 12h18M3 6h18M3 18h18" />
+            </svg>
+          </button>
           <div className="chat-header-dot" />
           <span className="chat-header-title">Atlas</span>
           <span className="chat-header-status">
@@ -301,6 +331,7 @@ export default function Home() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
+              aria-label="Chat message input"
               placeholder={
                 selectedAccount
                   ? "Ask about your account, transactions, loans…"

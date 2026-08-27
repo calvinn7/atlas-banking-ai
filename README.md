@@ -96,6 +96,21 @@ User Message → Agent (Gemini) → has tool calls? ─── Yes ──→ Exec
 
 ---
 
+## 🧠 Key Design Decisions
+
+| Decision | Rationale |
+|----------|-----------|
+| **LangGraph over plain LangChain** | State-machine agent gives deterministic tool routing, streaming support, and conditional edges |
+| **SSE over WebSocket** | Simpler for unidirectional streaming; no need for bidirectional comms in a chat assistant |
+| **ReAct pattern** | Agent autonomously decides which tools to call, enabling natural multi-step reasoning |
+| **Mock data over real DB** | Focuses the demo on AI architecture rather than CRUD operations |
+| **ChromaDB for RAG** | Lightweight, embedded, zero-infrastructure vector DB for FAQ semantic search |
+| **Vanilla CSS over Tailwind** | Custom design system with full control, zero external CSS dependencies |
+| **SE Asian banking context** | Differentiates from generic US-centric demos; demonstrates cultural awareness |
+| **Gemini 2.5 Flash** | Fast inference, strong tool-calling support, cost-effective for real-time streaming |
+
+---
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -106,7 +121,7 @@ User Message → Agent (Gemini) → has tool calls? ─── Yes ──→ Exec
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/yourusername/atlas-banking-ai.git
+git clone https://github.com/calvinn7/atlas-banking-ai.git
 cd atlas-banking-ai
 
 # Create environment file
@@ -138,6 +153,14 @@ npm run dev
 
 - **Frontend:** http://localhost:3000
 - **API Docs:** http://localhost:8000/docs
+
+### Docker (Alternative)
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:3000.
 
 ---
 
@@ -184,7 +207,7 @@ atlas-banking-ai/
 │   │   ├── app/
 │   │   │   ├── layout.tsx      # Root layout + metadata
 │   │   │   ├── page.tsx        # Main chat page
-│   │   │   └── globals.css     # Design system (400+ lines)
+│   │   │   └── globals.css     # Design system (700+ lines)
 │   │   ├── components/
 │   │   │   ├── Sidebar.tsx     # Account picker + branding
 │   │   │   └── ChatItemView.tsx# Message + tool-call rendering
@@ -193,6 +216,7 @@ atlas-banking-ai/
 │   │       └── types.ts        # TypeScript interfaces
 │   ├── package.json
 │   └── next.config.js          # API proxy to backend
+├── docker-compose.yml          # One-command deployment
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -232,6 +256,57 @@ atlas-banking-ai/
 
 ---
 
+## 🧪 Testing
+
+```bash
+# Test Gemini API connectivity
+cd backend
+python test_gemini.py
+
+# Verify backend health
+curl http://localhost:8000/api/health
+
+# Run frontend lint
+cd frontend
+npm run lint
+```
+
+---
+
+## 🛡️ Guardrails & Safety
+
+| Guardrail | Implementation |
+|-----------|---------------|
+| **PII Masking** | Regex-based detection of NRIC, IC numbers, phone numbers, emails, card numbers |
+| **Prompt Injection Detection** | Pattern matching against known injection phrases |
+| **Financial Disclaimers** | Automatic disclaimer appended to responses touching financial advice topics |
+| **Input Validation** | Pydantic schemas with length limits on all API inputs |
+| **Tool Isolation** | Tools operate on mock data — no real banking system access |
+
+---
+
+## 🔮 Future Enhancements
+
+- [ ] Persistent chat history with database storage
+- [ ] Multi-language support (Bahasa, Thai, Mandarin)
+- [ ] User authentication & real account linking
+- [ ] LLM-based content filtering for advanced guardrails
+- [ ] Comprehensive unit & integration test suite
+- [ ] Rate limiting & request throttling
+- [ ] Conversation analytics dashboard
+
+---
+
 ## 📄 License
 
 MIT License
+
+---
+
+## 🙏 Acknowledgements
+
+- [LangGraph](https://github.com/langchain-ai/langgraph) — Agent orchestration framework
+- [Google Gemini](https://ai.google.dev/) — Large language model
+- [FastAPI](https://fastapi.tiangolo.com/) — Python web framework
+- [ChromaDB](https://www.trychroma.com/) — Vector database
+- [Next.js](https://nextjs.org/) — React framework

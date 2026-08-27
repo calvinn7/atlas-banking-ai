@@ -21,6 +21,18 @@ def _load_data() -> None:
     with open(DATA_DIR / "transactions.json", "r") as f:
         _transactions = json.load(f)
 
+    # Shift transaction dates so they are always recent relative to today.
+    # This ensures the 30-day default filter always returns results in demos.
+    if _transactions:
+        newest = max(t["date"] for t in _transactions)
+        newest_date = datetime.strptime(newest, "%Y-%m-%d").date()
+        today = datetime.now().date()
+        offset = today - newest_date
+        if offset.days > 0:
+            for t in _transactions:
+                original = datetime.strptime(t["date"], "%Y-%m-%d").date()
+                t["date"] = (original + offset).strftime("%Y-%m-%d")
+
 
 _load_data()
 
@@ -121,6 +133,14 @@ class BankingService:
         currency: str = "SGD",
     ) -> dict:
         """Simple loan eligibility calculator based on DSR (Debt Service Ratio)."""
+        # Input validation
+        if tenure_months <= 0:
+            return {"error": "Tenure must be at least 1 month."}
+        if monthly_income <= 0:
+            return {"error": "Monthly income must be a positive value."}
+        if requested_amount <= 0:
+            return {"error": "Requested loan amount must be a positive value."}
+
         annual_rate = {
             "SGD": 0.0388,
             "MYR": 0.0450,

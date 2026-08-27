@@ -447,6 +447,56 @@ body::before {
   font-size: 13px;
 }
 
+/* Markdown rendering in AI messages */
+.message-bubble.ai h1,
+.message-bubble.ai h2,
+.message-bubble.ai h3 {
+  margin: 12px 0 6px;
+  color: var(--text-primary);
+}
+.message-bubble.ai h1 { font-size: 18px; }
+.message-bubble.ai h2 { font-size: 16px; }
+.message-bubble.ai h3 { font-size: 15px; }
+.message-bubble.ai table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.message-bubble.ai th,
+.message-bubble.ai td {
+  padding: 6px 10px;
+  border: 1px solid var(--border-default);
+  text-align: left;
+}
+.message-bubble.ai th {
+  background: var(--bg-elevated);
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+.message-bubble.ai pre {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.message-bubble.ai blockquote {
+  border-left: 3px solid var(--accent-blue);
+  padding-left: 12px;
+  margin: 8px 0;
+  color: var(--text-secondary);
+}
+.message-bubble.ai hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 12px 0;
+}
+.message-bubble.ai a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
 /* ── Tool Call Cards ───────────────────────────────────────── */
 .tool-call-card {
   max-width: 75%;
@@ -647,10 +697,111 @@ body::before {
   color: var(--text-muted);
 }
 
+/* Mobile menu button (hidden on desktop) */
+.mobile-menu-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.mobile-menu-btn:hover {
+  background: var(--bg-hover);
+}
+
+.mobile-menu-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Sidebar close button (hidden on desktop) */
+.sidebar-close-btn {
+  display: none;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.sidebar-close-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Sidebar overlay for mobile */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 99;
+}
+
+/* Account list loading/error states */
+.account-list-status {
+  padding: 16px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.account-list-error {
+  color: var(--accent-red);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Account item as button reset */
+button.account-item {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: inherit;
+  background: none;
+}
+
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+  .sidebar-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-overlay {
+    display: block;
+  }
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
   .sidebar {
-    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+  }
+  .sidebar.sidebar--open {
+    transform: translateX(0);
   }
   .messages-container {
     padding: 16px;

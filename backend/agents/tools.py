@@ -49,6 +49,8 @@ def get_transaction_history(
                   groceries, entertainment, withdrawal, shopping,
                   international_transfer, ewallet, investment, transport
     """
+    if BankingService.get_account(account_id) is None:
+        return {"error": f"Account {account_id} not found."}
     cat = category if category else None
     return BankingService.get_transactions(account_id, days, limit, cat)
 
@@ -62,6 +64,8 @@ def check_fraud_alerts(account_id: str) -> dict:
     Args:
         account_id: The account ID, e.g. "ACC-SG-10042"
     """
+    if BankingService.get_account(account_id) is None:
+        return {"error": f"Account {account_id} not found."}
     return BankingService.check_fraud_alerts(account_id)
 
 
@@ -84,6 +88,12 @@ def calculate_loan_eligibility(
         tenure_months: Loan tenure in months (e.g. 60 for 5 years)
         currency: Currency code — SGD, MYR, IDR, or THB
     """
+    if tenure_months <= 0:
+        return {"error": "Loan tenure must be at least 1 month."}
+    if monthly_income <= 0:
+        return {"error": "Monthly income must be a positive value."}
+    if requested_amount <= 0:
+        return {"error": "Requested amount must be a positive value."}
     return BankingService.calculate_loan(
         monthly_income, existing_monthly_debts,
         requested_amount, tenure_months, currency,

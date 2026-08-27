@@ -54,14 +54,12 @@ export async function streamChat(
     buffer = parts.pop() || "";
 
     for (const part of parts) {
-      // Each SSE frame may have "event:" and "data:" lines
       const lines = part.split("\n");
       let data = "";
       for (const line of lines) {
         if (line.startsWith("data:")) {
-          data = line.slice(5).trim();
-        } else if (line.startsWith("data: ")) {
-          data = line.slice(6);
+          // Handle both "data:value" and "data: value"
+          data = line.slice(5).trimStart();
         }
       }
       if (data) {
